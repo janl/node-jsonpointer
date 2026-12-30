@@ -45,6 +45,12 @@ assert.strictEqual(jsonpointer.set(obj, '/b/c', null), 3)
 assert.strictEqual(jsonpointer.get(obj, '/b/c'), null)
 
 assert.strictEqual(jsonpointer.get(obj, ''), obj)
+// the empty pointer is the whole document, whatever its type (RFC 6901, section 5)
+assert.strictEqual(jsonpointer.get(5, ''), 5)
+assert.strictEqual(jsonpointer.get('foo', ''), 'foo')
+assert.strictEqual(jsonpointer.get(false, ''), false)
+assert.strictEqual(jsonpointer.compile('').get(5), 5)
+assert.throws(function () { jsonpointer.get(5, '/a') }, /Invalid input object/)
 assert.throws(function () { jsonpointer.get(obj, 'a') }, validateError)
 assert.throws(function () { jsonpointer.get(obj, 'a/') }, validateError)
 
